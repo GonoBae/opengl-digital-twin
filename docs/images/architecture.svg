@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
+  <title id="title">OpenGL Digital Twin Lab — 시스템 구상도</title>
+  <desc id="desc">목표 설계 v0.4. Isaac Sim 내부 공식 ROS 2 Bridge와 Simulation Control은 독립 관리 서버와 연결된다. Kit 패널과 외부 C++ 화면은 같은 서버의 TCP NDJSON API를 사용한다. 물리와 센서는 Isaac이, 명령 중재와 자동 시험 및 기록은 서버가 담당한다. 실제 연동은 검증 전이다.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e30"/><stop offset="1" stop-color="#07101c"/></linearGradient>
+    <linearGradient id="card" x2="0.7" y2="1"><stop stop-color="#1c3048"/><stop offset="1" stop-color="#111f31"/></linearGradient>
+    <linearGradient id="metal" x2="0.8" y2="1"><stop stop-color="#f3f8ff"/><stop offset="0.5" stop-color="#bccddd"/><stop offset="1" stop-color="#718ca8"/></linearGradient>
+    <linearGradient id="teal" x2="0" y2="1"><stop stop-color="#185061"/><stop offset="1" stop-color="#123343"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.25"/></filter>
+    <marker id="command" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ffc76a"/></marker>
+    <marker id="state" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#4edee0"/></marker>
+    <marker id="record" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#bea6ff"/></marker>
+    <marker id="neutral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#b9cada"/></marker>
+    <style>
+      text { font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif; fill: #f0f6ff; }
+      .title { font-size: 44px; font-weight: 700; letter-spacing: -1px; }
+      .heading { font-size: 32px; font-weight: 700; letter-spacing: -0.8px; }
+      .label { font-size: 28px; font-weight: 700; letter-spacing: -0.6px; }
+      .body { font-size: 25px; fill: #c0d0e1; }
+      .small { font-size: 23px; fill: #a8bed4; }
+      .wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+      .amber { fill: #ffc76a; } .cyan { fill: #4edee0; } .purple { fill: #bea6ff; }
+    </style>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#bg)"/>
+  <rect x="48" y="34" width="7" height="79" rx="3" fill="#4edee0"/>
+  <text x="77" y="72" class="title">OpenGL Digital Twin Lab</text>
+  <text x="78" y="112" class="body">시스템 구상도 · 물리는 Isaac Sim, 명령·시험·기록은 독립 서버</text>
+  <rect x="1550" y="42" width="300" height="54" rx="27" fill="#283224" stroke="#859e54"/>
+  <text x="1700" y="78" text-anchor="middle" class="body" style="fill:#e2edb1">목표 설계 · 미구현</text>
+
+  <!-- Assets are files, not another running process. -->
+  <rect x="48" y="156" width="610" height="93" rx="18" fill="#15283b" stroke="#53738c"/>
+  <g transform="translate(83 174)" fill="none" stroke="#69d6d8" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M0 19 32 1 64 19 32 37Z"/><path d="M0 32 32 50 64 32M0 45 32 63 64 45"/>
+  </g>
+  <text x="171" y="194" class="label">OpenUSD 자산</text>
+  <text x="171" y="231" class="body">로봇 · 작업대 · 센서 · 레이어</text>
+  <path d="M353 249 V291" class="wire" stroke="#b9cada" marker-end="url(#neutral)"/>
+  <text x="379" y="281" class="small">장면 로드</text>
+  <text x="840" y="190" class="body">Isaac · 서버 · C++는 별도 프로세스</text>
+  <text x="840" y="231" class="small">서버는 같은 PC에서도 독립 실행</text>
+  <path d="M1462 176 H1510" class="wire" stroke="#ffc76a" marker-end="url(#command)"/>
+  <text x="1530" y="184" class="body amber">명령</text>
+  <path d="M1658 176 H1706" class="wire" stroke="#4edee0" marker-end="url(#state)"/>
+  <text x="1726" y="184" class="body cyan">상태·응답</text>
+  <path d="M1462 222 H1510" class="wire" stroke="#bea6ff" marker-end="url(#record)"/>
+  <text x="1530" y="230" class="body purple">기록</text>
+  <path d="M1658 222 H1706" class="wire" stroke="#b9cada" marker-end="url(#neutral)"/>
+  <text x="1726" y="230" class="body">연결</text>
+
+  <!-- Process 1: simulation, official ROS extensions, and the Kit panel. -->
+  <rect x="48" y="295" width="610" height="765" rx="24" fill="#101f30" stroke="#51c8d2" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="76" y="343" class="heading">Isaac Sim</text>
+  <text x="76" y="378" class="body">시뮬레이터 프로세스</text>
+  <rect x="492" y="319" width="138" height="40" rx="20" fill="#173e4b"/>
+  <text x="561" y="347" text-anchor="middle" class="small cyan">물리 · 센서</text>
+  <rect x="76" y="399" width="554" height="182" rx="16" fill="url(#card)" stroke="#3b647e"/>
+  <!-- Vector illustration of a robot workcell. -->
+  <g transform="translate(94 418)">
+    <path d="M0 112 113 80 199 112 88 146Z" fill="#173145" stroke="#36566e"/>
+    <path d="M19 99 112 74 173 94 80 122Z" fill="#abc0d4" stroke="#e6f0fb"/>
+    <path d="M19 99 V137 L27 140 V104M80 122 V153 L89 150 V120M173 94 V130 L165 133 V99" fill="#7994ae"/>
+    <ellipse cx="89" cy="95" rx="24" ry="9" fill="#6c89a3"/>
+    <path d="M71 94 V78 Q89 69 107 78 V94 Q89 105 71 94Z" fill="url(#metal)"/>
+    <path d="M88 79 69 47 98 10 113 20 90 49 103 73Z" fill="url(#metal)" stroke="#e0eaf5" stroke-width="2"/>
+    <path d="m105 11 42 19-6 17-43-18Z" fill="url(#metal)" stroke="#e0eaf5" stroke-width="2"/>
+    <circle cx="80" cy="48" r="11" fill="#263f58" stroke="#d8e7f6" stroke-width="4"/>
+    <circle cx="104" cy="20" r="11" fill="#263f58" stroke="#d8e7f6" stroke-width="4"/>
+    <circle cx="143" cy="38" r="8" fill="#263f58" stroke="#d8e7f6" stroke-width="3"/>
+    <path d="M143 46 V59M134 59 H152M134 59 V72M152 59 V72" fill="none" stroke="#c7d9e9" stroke-width="6" stroke-linecap="round"/>
+    <path d="m131 83 14-4 11 5-14 4Z" fill="#ffce7e"/><path d="m131 83 11 5v13l-11-5Z" fill="#bc843d"/><path d="m142 88 14-4v13l-14 4Z" fill="#e4aa50"/>
+    <path d="M185 74 V29" stroke="#829bb4" stroke-width="4"/>
+    <rect x="169" y="14" width="31" height="22" rx="5" fill="#4a6e87" stroke="#bfd3e4"/>
+    <circle cx="176" cy="25" r="6" fill="#4edee0"/>
+    <path d="m171 37-18 35M184 37l-9 37" stroke="#4edee0" stroke-dasharray="4 5" opacity="0.5"/>
+  </g>
+  <text x="316" y="447" class="label">로봇 물리 · RGB</text>
+  <text x="316" y="490" class="body">관절 · 접촉 · 카메라</text>
+  <text x="316" y="533" class="small">실제 상태를 생성</text>
+  <path d="M211 612 V584" class="wire" stroke="#ffc76a" marker-end="url(#command)"/>
+  <path d="M503 584 V612" class="wire" stroke="#4edee0" marker-end="url(#state)"/>
+  <rect x="76" y="615" width="554" height="76" rx="14" fill="#1b3046" stroke="#53738c"/>
+  <text x="100" y="647" class="label">자체 제어 연결부</text>
+  <text x="100" y="679" class="small">Isaac API에 명령 적용 · 적용 결과 수집</text>
+  <path d="M477 726 V694" class="wire" stroke="#ffc76a" marker-end="url(#command)"/>
+  <path d="M555 694 V726" class="wire" stroke="#4edee0" marker-end="url(#state)"/>
+  <rect x="76" y="729" width="270" height="106" rx="14" fill="#203247" stroke="#65829f"/>
+  <text x="211" y="768" text-anchor="middle" class="label" style="font-size:25px">Simulation Control</text>
+  <text x="211" y="808" text-anchor="middle" class="small">일시정지 · 재개 · 초기화</text>
+  <rect x="374" y="729" width="256" height="106" rx="14" fill="url(#teal)" stroke="#4edee0" stroke-width="2"/>
+  <text x="502" y="768" text-anchor="middle" class="label">ROS 2 Bridge</text>
+  <text x="502" y="808" text-anchor="middle" class="small">명령 수신 · 상태 발행</text>
+  <text x="76" y="883" class="small">두 공식 확장 모두 Isaac 내부에서 실행</text>
+  <path d="M76 908 H630" stroke="#385167" stroke-dasharray="7 8"/>
+  <rect x="76" y="938" width="554" height="88" rx="14" fill="#353027" stroke="#d9b46f"/>
+  <text x="100" y="975" class="label">Omniverse Kit 사용자 패널</text>
+  <text x="100" y="1009" class="small">서버에 명령 요청 · 상태 표시</text>
+
+  <!-- Process 2: independently started server, not inside Isaac. -->
+  <rect x="840" y="295" width="430" height="765" rx="24" fill="#132338" stroke="#8bace7" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="868" y="343" class="heading">독립 관리 서버</text>
+  <text x="868" y="378" class="body">별도로 시작·종료하는 프로세스</text>
+  <g transform="translate(870 407)">
+    <path d="m0 7 14-9h65l12 9v107H0Z" fill="#152d45" stroke="#8caecb" stroke-width="2"/>
+    <rect x="8" y="17" width="75" height="22" rx="4" fill="#365672"/>
+    <rect x="8" y="48" width="75" height="22" rx="4" fill="#365672"/>
+    <rect x="8" y="79" width="75" height="22" rx="4" fill="#365672"/>
+    <path d="M18 28h32M18 59h32M18 90h32" stroke="#a6c0da" stroke-width="3"/>
+    <g fill="#4edee0"><circle cx="70" cy="28" r="3.5"/><circle cx="70" cy="59" r="3.5"/><circle cx="70" cy="90" r="3.5"/></g>
+  </g>
+  <text x="987" y="439" class="body">명령 · 상태를 중재</text>
+  <text x="987" y="480" class="body">시험과 기록을 관리</text>
+  <text x="987" y="520" class="small">언어·OS는 시험 후 확정</text>
+  <rect x="866" y="559" width="378" height="132" rx="16" fill="#213953" stroke="#44627f"/>
+  <text x="889" y="598" class="label">공통 TCP API · 자동 시험</text>
+  <text x="889" y="637" class="body">두 UI 요청을 공통 처리</text>
+  <text x="889" y="672" class="small">명령 접수 · 적용 확인 · 완료 판정</text>
+  <rect x="866" y="729" width="378" height="165" rx="16" fill="#173d4c" stroke="#478894"/>
+  <text x="889" y="770" class="label">ROS 2 연결 모듈</text>
+  <text x="889" y="810" class="body">목표 발행 · 상태/RGB 수신</text>
+  <text x="889" y="850" class="body">Simulation Control 호출</text>
+  <text x="889" y="881" class="small">서버 측 ROS 2 클라이언트</text>
+  <rect x="866" y="925" width="378" height="105" rx="16" fill="#302f50" stroke="#8072aa"/>
+  <text x="889" y="966" class="label">기록 · 조회 · 재생 관리</text>
+  <text x="889" y="1006" class="body">상태 · 명령 · 시험 · RGB</text>
+
+  <!-- Process 3: external C++ application. -->
+  <rect x="1450" y="295" width="400" height="455" rx="24" fill="#172839" stroke="#d3b57e" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="1478" y="343" class="heading" style="font-size:30px">C++ 조작·진단 도구</text>
+  <text x="1478" y="379" class="body">OpenGL · Dear ImGui</text>
+  <rect x="1478" y="410" width="344" height="224" rx="14" fill="url(#metal)"/>
+  <rect x="1485" y="417" width="330" height="207" rx="10" fill="#091522"/>
+  <path d="M1487 449H1813" stroke="#34526c"/>
+  <circle cx="1503" cy="434" r="4" fill="#ffc76a"/><circle cx="1518" cy="434" r="4" fill="#4edee0"/><circle cx="1533" cy="434" r="4" fill="#bea6ff"/>
+  <rect x="1497" y="463" width="126" height="145" rx="6" fill="#183047"/>
+  <g fill="#7693ad"><rect x="1510" y="479" width="77" height="7" rx="3"/><rect x="1510" y="505" width="96" height="7" rx="3"/><rect x="1510" y="531" width="65" height="7" rx="3"/></g>
+  <rect x="1510" y="573" width="43" height="19" rx="5" fill="#428e9d"/><rect x="1561" y="573" width="45" height="19" rx="5" fill="#9f8055"/>
+  <rect x="1635" y="463" width="166" height="145" rx="6" fill="#122739"/>
+  <path d="M1648 485h138M1648 522h138M1648 559h138M1648 595h138M1669 477v119M1709 477v119M1749 477v119" stroke="#29475f"/>
+  <path d="M1648 570C1660 570 1662 511 1679 511S1701 567 1719 567 1740 506 1755 506 1772 544 1787 536" fill="none" stroke="#4edee0" stroke-width="4"/>
+  <path d="M1629 634v19h-39v10h121v-10h-40v-19" fill="#829cb5"/>
+  <text x="1650" y="709" text-anchor="middle" class="body">조작 · 상태 · 시험 · 기록</text>
+  <text x="1650" y="797" text-anchor="middle" class="small">화면은 개념 예시</text>
+
+  <!-- Server-owned file bundle, not a fourth process. -->
+  <rect x="1450" y="840" width="400" height="220" rx="24" fill="#24263e" stroke="#a391d8" stroke-width="2"/>
+  <text x="1478" y="885" class="heading">실행 기록</text>
+  <g transform="translate(1486 915)" stroke="#bcaaff" stroke-width="2.5">
+    <path d="M0 12v65c0 15 61 15 61 0V12" fill="#35365b"/>
+    <ellipse cx="30.5" cy="12" rx="30.5" ry="11" fill="#46436b"/>
+    <path d="M0 34c0 15 61 15 61 0M0 56c0 15 61 15 61 0" fill="none"/>
+  </g>
+  <text x="1571" y="944" class="label">SQLite</text>
+  <text x="1571" y="984" class="body">RGB 이미지 파일</text>
+  <text x="1478" y="1030" class="small">기록 묶음 조회 · 읽기 전용 재생</text>
+
+  <!-- Inter-process connections. -->
+  <text x="735" y="690" text-anchor="middle" class="label cyan">ROS 2</text>
+  <text x="735" y="730" text-anchor="middle" class="small amber">명령</text>
+  <path d="M837 751 H633" class="wire" stroke="#ffc76a" marker-end="url(#command)"/>
+  <text x="735" y="789" text-anchor="middle" class="small cyan">상태 · RGB</text>
+  <path d="M633 810 H837" class="wire" stroke="#4edee0" marker-end="url(#state)"/>
+  <path d="M349 784 H358 V855 H837" class="wire" stroke="#b9cada" marker-start="url(#neutral)" marker-end="url(#neutral)"/>
+  <text x="735" y="884" text-anchor="middle" class="small">ROS 2 서비스</text>
+  <text x="735" y="931" text-anchor="middle" class="small amber">TCP NDJSON</text>
+  <path d="M633 958 H837" class="wire" stroke="#ffc76a" marker-end="url(#command)"/>
+  <path d="M837 1000 H633" class="wire" stroke="#4edee0" marker-end="url(#state)"/>
+  <text x="1360" y="537" text-anchor="middle" class="small amber">TCP NDJSON</text>
+  <text x="1360" y="577" text-anchor="middle" class="small amber">명령 · 시험</text>
+  <path d="M1447 597 H1273" class="wire" stroke="#ffc76a" marker-end="url(#command)"/>
+  <text x="1360" y="637" text-anchor="middle" class="small cyan">상태 · 결과</text>
+  <path d="M1273 657 H1447" class="wire" stroke="#4edee0" marker-end="url(#state)"/>
+  <text x="1360" y="947" text-anchor="middle" class="small purple">저장 · 조회</text>
+  <path d="M1273 975 H1447" class="wire" stroke="#bea6ff" marker-start="url(#record)" marker-end="url(#record)"/>
+  <path d="M48 1097H1850" stroke="#385167"/>
+  <text x="48" y="1140" class="label">현재 값의 기준은 Isaac의 실제 시뮬레이션 상태</text>
+  <text x="1850" y="1140" text-anchor="end" class="body">접수 ≠ 적용 ≠ 완료 · 재생 중 제어 차단</text>
+  <text x="48" y="1178" class="small">설계 v0.4 · 서버 / ROS 2 / 사용자 UI 실제 연동은 검증 전</text>
+  <text x="1850" y="1178" text-anchor="end" class="small">RGB 조회는 기록 묶음 사용 · 실시간 영상 스트리밍은 별도 범위</text>
+</svg>

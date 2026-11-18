@@ -1,7 +1,7 @@
 # OpenGL Digital Twin Lab
 
 OpenUSD로 구성한 로봇 작업 환경을 Isaac Sim에서 실행하고,
-Omniverse Kit 확장과 외부 C++ 도구로 제어·진단하는 프로젝트입니다.
+독립 관리 서버를 통해 Omniverse Kit 확장과 외부 C++ 도구로 제어·진단하는 프로젝트입니다.
 실제 시뮬레이션 상태를 기준으로 자동 시험, 관절·RGB 데이터 기록, 읽기 전용 재생과 ROS 2 연동을 연결합니다.
 
 > 현재 설계 단계입니다. 아래 기능·구성과 이미지는 목표 설계이며 실제 실행 결과가 아닙니다.
@@ -27,22 +27,32 @@ USD 장면 열기 → 초기화 → 관절 경유점 이동 → 실제 상태로
 3D 장면은 Isaac Sim이 표시합니다. C++ 도구는 상태와 명령을 진단하며, 별도의 로봇 물리 계산이나 정밀 3D 렌더러를 중복 구현하지 않습니다.
 RGB는 실행 기록의 이미지 파일과 연결해 조회합니다. 원격 클라이언트에서 이미지를 조회할 때는 해당 기록 묶음이 필요합니다.
 
-## 프로젝트 구성도
+## 시스템 구상도
 
-![OpenUSD 자산·Isaac Sim·Kit 확장·외부 도구·기록·ROS 2의 논리 구성도 — 설계 목업](docs/images/architecture.png)
+![Isaac Sim 내부 공식 ROS 2 Bridge와 독립 관리 서버, 같은 서버 API를 사용하는 Kit 패널·C++ 도구의 시스템 구상도 — 목표 설계 v0.4](docs/images/architecture.png)
+
+[구상도 크게 보기 (PNG)](docs/images/architecture.png) · [벡터 원본 (SVG)](docs/images/architecture.svg) · [통신·데이터 규약](docs/ARCHITECTURE.md)
+
+- **Isaac Sim**은 로봇 물리·센서를 실행합니다. 공식 ROS 2 Bridge, Simulation Control과 Kit 사용자 패널은 Isaac 내부에 있습니다.
+- **독립 관리 서버**는 Isaac 외부에서 실행하며 명령 중재·완료 판정·자동 시험·기록을 담당합니다. 같은 PC에서도 별도 프로세스로 실행합니다.
+- **Kit 패널과 외부 C++ 도구**는 같은 서버의 TCP NDJSON API를 사용합니다. 서버의 ROS 2 연결 모듈이 Isaac 내부의 공식 확장들과 통신합니다.
 
 | 구성 요소 | 역할 |
 |---|---|
 | OpenUSD 자산 | 로봇·작업대·센서 장면과 레이어별 설정 구성 |
 | Isaac Sim | 로봇 물리 계산, 관절·링크·접촉 상태와 RGB 센서 출력 |
-| Omniverse Kit 사용자 확장 | 내부 조작 패널과 Python 제어·시험·기록 기능 |
+| Isaac 내부 제어 연결부 | 명령을 Isaac API에 적용하고 실제 상태·적용 결과 수집 |
+| 공식 ROS 2 Bridge | Isaac 내부에서 관절·센서 데이터를 발행하고 외부 명령 수신 |
+| ROS 2 Simulation Control | 타임라인 재생·일시정지·재개·초기화를 위한 공식 확장 |
+| 독립 관리 서버 | 공통 명령 접수, ROS 2 연동, 완료 판정, 자동 시험·기록·조회 |
+| Omniverse Kit 사용자 확장 | 서버에 연결하는 Isaac 내부 조작·상태 패널 |
 | C++ 조작·진단 도구 | OpenGL·Dear ImGui 기반의 외부 명령·상태·시험·기록 화면 |
 | 실행 기록 | SQLite와 RGB 파일로 상태·명령·결과·촬영 시각 연결 |
-| 외부 ROS 2 어댑터 | TCP로 받은 실제 관절 상태를 JointState로 발행하고 RESET 서비스 연결 |
 
-Kit 패널과 외부 클라이언트는 같은 제어 경로를 사용합니다.
-외부 통신은 TCP 기반 명령·상태 채널이며, RGB 파일은 실행 기록과 함께 관리합니다.
-ROS 2 연결은 직접 만드는 외부 어댑터이며 NVIDIA 기본 ROS 2 Bridge의 구현·검증을 의미하지 않습니다.
+Kit 패널과 C++ 도구는 TCP NDJSON으로 같은 관리 서버에 연결합니다.
+서버는 Isaac과 별도 프로세스로 실행하며 ROS 2로 명령·실제 상태·센서 데이터를 주고받습니다.
+공식 Bridge의 통신 기능과 직접 만드는 명령 관리·시험·기록 기능을 구분합니다.
+Bridge·서버·사용자 UI의 실제 연동은 아직 검증 전입니다.
 
 화면의 현재 값은 시뮬레이터가 계산한 상태를 기준으로 합니다.
 명령 접수와 실제 완료, 통신 단절과 로봇 정지를 구분하며 재생 중에는 제어를 차단합니다.

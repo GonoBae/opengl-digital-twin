@@ -6,6 +6,253 @@
   "hours_per_day": 4,
   "days_per_week": 5,
   "planned_weeks": 10,
+  "architecture_revision": "0.4",
+  "estimate_status": "provisional_r3_code_understanding_first",
+  "execution_order_reference": "docs/planning/ROADMAP.md",
+  "time_recording_note": "actual_minutes=0은 미기록이다. r2의 임시 72~100시간을 유지하고 N1 코드 이해 종료 후 재산정한다. 예산을 실제 소요로 기록하지 않는다.",
+  "execution_plan": {
+    "revision": "r3",
+    "revised_on": "2026-11-19",
+    "basis": "OpenGL 진척을 반영해 코드 이해부터 진행한다. 기존 r2의 미측정 예산을 임시 유지하고 N1 종료 후 재산정한다. 4~6작업일은 조건부 목표이며 확정 날짜가 아니다.",
+    "current_phase": "P1",
+    "remaining_hours": [
+      72,
+      100
+    ],
+    "first_integration_hours": [
+      16,
+      24
+    ],
+    "legacy_note": "planned_weeks=10과 tasks의 week/day/planned_hours는 이전 200시간 계획 이력이다. 남은 시간은 execution_plan.phases만 합산한다.",
+    "estimate_includes": "준비·이해·코드 검토·빌드·실행·검증·기록, MuJoCo 8시간과 예비 8~12시간을 포함한다.",
+    "phase_reference_note": "task_ids는 단계에서 수행하거나 일부 보완할 인수 항목이다. 같은 ID의 재등장은 같은 작업 시간의 중복 계산이나 전체 완료를 뜻하지 않는다.",
+    "phases": [
+      {
+        "id": "P1",
+        "title": "코드 이해·기본 연동 시험",
+        "kind": "core",
+        "remaining_hours": [
+          8,
+          12
+        ],
+        "outcome": "OpenGL 코드 이해·작은 변경 검증, 최소 ImGui·Isaac Python·ROS 2 왕복·PAUSE 중 재개·실제 RGB 한 장",
+        "task_ids": [
+          "W01D02",
+          "W01D05",
+          "W02D03",
+          "W03D04",
+          "W07D01",
+          "W08D01",
+          "W08D02",
+          "W08D03"
+        ]
+      },
+      {
+        "id": "P2",
+        "title": "첫 통합 시연",
+        "kind": "core",
+        "remaining_hours": [
+          8,
+          12
+        ],
+        "outcome": "C++ → 독립 서버 → Isaac 적용 → 새 실제 상태 → C++, 명령 한 건과 간단한 반복 시험",
+        "task_ids": [
+          "W04D01",
+          "W06D01",
+          "W06D02",
+          "W06D03",
+          "W06D05",
+          "W07D02",
+          "W07D03"
+        ]
+      },
+      {
+        "id": "P3",
+        "title": "장면·제어·Kit 패널",
+        "kind": "core",
+        "remaining_hours": [
+          12,
+          16
+        ],
+        "outcome": "USD 레이어/reference·Python 편집·재열기와 같은 서버 API를 쓰는 Kit 패널",
+        "task_ids": [
+          "W01D03",
+          "W02D04",
+          "W02D05",
+          "W03D01",
+          "W03D02",
+          "W03D03",
+          "W03D04",
+          "W03D05",
+          "W04D01",
+          "W05D01",
+          "W05D02",
+          "W05D03",
+          "W05D04",
+          "W05D05"
+        ]
+      },
+      {
+        "id": "P4",
+        "title": "기록·센서·재생",
+        "kind": "core",
+        "remaining_hours": [
+          12,
+          16
+        ],
+        "outcome": "SQLite·RGB 10장 이상·관절 상태/시각 연결·기록 묶음 조회·읽기 전용 재생",
+        "task_ids": [
+          "W04D02",
+          "W04D03",
+          "W07D04",
+          "W08D04",
+          "W08D05",
+          "W09D01",
+          "W09D02"
+        ]
+      },
+      {
+        "id": "P5",
+        "title": "오류·안정성·다른 OS",
+        "kind": "core",
+        "remaining_hours": [
+          12,
+          16
+        ],
+        "outcome": "단절·session·중복·저장 실패·접촉·성능과 Mac/Windows C++ 재현",
+        "task_ids": [
+          "W01D04",
+          "W04D04",
+          "W04D05",
+          "W06D04",
+          "W07D01",
+          "W07D05",
+          "W09D03",
+          "W09D04",
+          "W09D05",
+          "W10D01"
+        ]
+      },
+      {
+        "id": "P6",
+        "title": "시연·포트폴리오 정리",
+        "kind": "core",
+        "remaining_hours": [
+          4,
+          8
+        ],
+        "outcome": "실제 영상·실행 절차·버전·모델 출처·직접 만든 부분과 한계",
+        "task_ids": [
+          "W10D04",
+          "W10D05"
+        ]
+      },
+      {
+        "id": "L1",
+        "title": "MuJoCo 기초 학습",
+        "kind": "learning",
+        "remaining_hours": [
+          8,
+          8
+        ],
+        "outcome": "Mac/Windows 작은 모델의 입력·상태·timestep 비교, P2 이후 별도 시간에 수행",
+        "task_ids": [
+          "W02D01",
+          "W02D02"
+        ]
+      },
+      {
+        "id": "R",
+        "title": "환경·결함 대응 예비",
+        "kind": "reserve",
+        "remaining_hours": [
+          8,
+          12
+        ],
+        "outcome": "ROS 2·메시지 빌드·RGB·확장 수명 등의 실제 장애에 사용, 앞당겨 사용하면 차감",
+        "task_ids": [
+          "W10D02",
+          "W10D03"
+        ]
+      }
+    ],
+    "review_points": [
+      "N1 종료: 코드 이해·작은 변경 검증·남은 질문과 실제 소요로 P1 예산과 첫 시연 목표 재검토",
+      "P1 종료: 실제 소요·ROS 2/Windows/WSL·Python·RGB 결과로 P2 이후 예산 수정",
+      "P2 종료: 명령 왕복·큐·UI 비용을 반영해 남은 범위 재산정"
+    ],
+    "next_sessions": [
+      {
+        "id": "N1",
+        "hours": 4,
+        "title": "현재 OpenGL 코드 이해와 작은 수정 검증",
+        "goal": "CMake/main·GLFW/GLAD → 정점/VBO/VAO → 셰이더 → 뷰·투영 설명, 원근 표시 확인·작은 변경 예측/실행 비교. 이해 부족 시 새 기능 보류",
+        "task_ids": [
+          "W07D01"
+        ]
+      },
+      {
+        "id": "N2",
+        "hours": 4,
+        "title": "이해 확인 후 최소 ImGui와 Isaac Python",
+        "goal": "N1 질문 보완 후 최소 패널/버튼·관절 이름/위치/속도 읽기·작은 제어 입력 실행",
+        "task_ids": [
+          "W07D01",
+          "W03D04",
+          "W03D05",
+          "W01D02",
+          "W01D03"
+        ]
+      },
+      {
+        "id": "N3",
+        "hours": 4,
+        "title": "ROS 2·RGB 기본 시험과 P1 점검",
+        "goal": "공식 Bridge 상태/명령·PAUSE 중 재개·RGB 한 장 확인. 미완료는 이어서 수행하고 P1 통과 후 P2 시작",
+        "task_ids": [
+          "W02D03",
+          "W08D01",
+          "W08D02",
+          "W08D03",
+          "W01D05",
+          "W04D02"
+        ]
+      }
+    ]
+  },
+  "progress_snapshot": {
+    "date": "2026-11-19",
+    "verified_runtime": [
+      "Python 3.11·Isaac Sim 5.1.0 설치, 최소 Kit·Full GUI 기동",
+      "바닥·상자 중력/충돌 동작 보고",
+      "Franka/Panda 움직임·그리퍼 개폐 보고",
+      "GUI Stop 후 초기 자세 복귀 보고",
+      "USD 저장 성공 보고",
+      "Windows CMake/MSVC 빌드·OpenGL 창·정상 종료: 사용자 화면에 GLFW 3.4.0, OpenGL 3.3.0 NVIDIA 560.94, RTX 2060, Closed normally.",
+      "GLAD 2.0.8·Core 3.3 소스/초기화 확인, 셰이더·XY 격자·XYZ 축 단계까지 사용자 완료 보고"
+    ],
+    "documentation_completed": [
+      "독립 서버·Isaac 내부 공식 ROS 2 연결·같은 서버 API를 쓰는 두 UI 구조 정리",
+      "README·구상도 PNG/SVG·ARCHITECTURE.md를 GitHub main 563e598에 반영"
+    ],
+    "evidence": [
+      "docs/planning/LEARNING_LOG.md#2026-11-18-runtime-evidence",
+      "docs/planning/LEARNING_LOG.md#2026-11-18-plan-r2",
+      "docs/planning/LEARNING_LOG.md#2026-11-19-opengl-runtime"
+    ],
+    "not_yet_verified": [
+      "현재 OpenGL 코드 이해·자기주도 작은 변경 검증",
+      "원근 투영 최종 화면·창 크기 변경 검증",
+      "최소 ImGui·Mac C++ 실행",
+      "자체 Python 제어",
+      "공식 ROS 2 실제 왕복",
+      "독립 관리 서버",
+      "자체 Kit 패널",
+      "RGB 수집·저장·재생",
+      "안정성·성능 계측·다른 OS 재현"
+    ],
+    "note": "11/18~19 누적 진척이다. Windows 격자 실행 보고와 코드 이해·ImGui·다른 OS 인수 완료는 구분한다. 원근 투영은 소스 반영만 확인했다. actual_minutes=0은 미기록이다."
+  },
   "tasks": [
     {
       "id": "W01D01",
@@ -13,9 +260,12 @@
       "day": 1,
       "title": "PC 사양·공식 배포·버전 후보·호환성 검사",
       "planned_hours": 4,
-      "status": "ready",
+      "status": "done",
       "acceptance": "대상 Windows의 OS·CPU·RAM·전용 VRAM·드라이버·여유 공간과 공식 후보를 확인하고 승인 범위에서 검사 결과·실제 Kit 기동·오류·미수행을 구분한다.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/LEARNING_LOG.md#2026-11-18-runtime-evidence",
+        "docs/planning/STATUS.md"
+      ],
       "actual_minutes": 0
     },
     {
@@ -24,9 +274,12 @@
       "day": 2,
       "title": "빈 장면·바닥·상자 물리",
       "planned_hours": 4,
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": "Isaac의 빈 장면·바닥·상자에서 실제 중력·충돌·시작·일시정지·초기화·종료를 확인하고 버전·설정·명령·화면·RAM/VRAM을 남긴다.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/LEARNING_LOG.md#2026-11-18-runtime-evidence — GUI 물리 확인, 측정·상세 절차 보완"
+      ],
+      "progress_note": "기본 물리 동작은 첫날 확인. 설치/조작 반복 대신 다음 제어 시험에서 측정·상세 절차를 보완한다.",
       "actual_minutes": 0
     },
     {
@@ -35,9 +288,12 @@
       "day": 3,
       "title": "로봇팔 한 대의 관절·그리퍼·초기화",
       "planned_hours": 4,
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": "단순 환경의 로봇팔 한 대에서 이름·한계·입력·실제 관절 상태, 그리퍼와 초기화를 확인하고 모델 출처·버전·라이선스를 기록한다.",
-      "evidence": [],
+      "evidence": [
+        "docs/planning/LEARNING_LOG.md#2026-11-18-runtime-evidence — 움직임·복귀 확인, 모델 출처·버전·한계 기록 보완"
+      ],
+      "progress_note": "GUI 로봇/그리퍼·초기 자세 복귀는 첫날 확인. Python 제어와 모델 출처·단위·한계 기록을 보완한다.",
       "actual_minutes": 0
     },
     {
@@ -256,7 +512,7 @@
       "title": "공통 제어 경로에 명령 연결",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "Kit 버튼을 W04 공통 제어 경로에 연결해 관절·그리퍼·STOP·RESET과 요청/완료를 확인한다. 패널이 현재 상태를 덮어쓰지 않는다.",
+      "acceptance": "Kit 버튼을 독립 서버의 공통 TCP API에 연결해 관절·그리퍼·STOP·RESET과 접수/적용/완료를 확인한다. 서버 단절 시 제어 불가를 표시하고 실제 상태를 덮어쓰지 않는다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -286,10 +542,10 @@
       "id": "W06D01",
       "week": 6,
       "day": 1,
-      "title": "명령·상태 계약·큐·소유권",
+      "title": "독립 서버·TCP/ROS 2 계약·큐·소유권",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "TCP NDJSON 명령/상태·이름·단위·ID·session·크기·큐 상한·입력 검증을 정하고 물리 소유 경로와 네트워크 워커를 분리한다.",
+      "acceptance": "두 UI↔서버 TCP API와 서버↔Isaac 공식 ROS 2 경계를 정한다. 명령/결과·이름·단위·ID·session·적용 경계·큐 상한을 정의하고 서버와 물리 소유 경로를 분리한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -297,10 +553,10 @@
       "id": "W06D02",
       "week": 6,
       "day": 2,
-      "title": "외부 TCP 제어",
+      "title": "독립 서버를 통한 명령 왕복",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "별도 Python 클라이언트가 TCP로 공통 경로에 명령을 보내 실제 Isaac 움직임·상태·접수/완료를 확인한다.",
+      "acceptance": "클라이언트→TCP 서버→ROS 2→Isaac 경로로 명령 한 건과 실제 상태의 반환을 확인한다. 서버·Isaac을 별도 시작/종료하고 접수·적용·완료를 구분한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -333,7 +589,7 @@
       "title": "최소 자동 시험 실행기",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "최소 시나리오로 초기화·경유점·도착, 거절·timeout·취소를 실행하고 실제 표본에 근거한 결과를 확인한다.",
+      "acceptance": "독립 서버의 시험 실행기가 초기화·경유점·도착, 거절·timeout·취소를 실행하고 해당 명령 적용 이후 실제 표본으로 결과를 판정한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -341,12 +597,15 @@
       "id": "W07D01",
       "week": 7,
       "day": 1,
-      "title": "공통 CMake·최소 ImGui 창",
+      "title": "공통 CMake·OpenGL 바닥/격자·최소 ImGui",
       "planned_hours": 4,
-      "status": "planned",
-      "acceptance": "같은 CMake 소스와 공식 예제 기반 최소 OpenGL/ImGui 창을 Mac·Windows에서 빌드·실행·종료하고 실제 의존성 버전을 남긴다.",
-      "evidence": [],
-      "actual_minutes": 0
+      "status": "in_progress",
+      "acceptance": "Windows의 바닥/격자·최소 OpenGL/ImGui 창 시험을 먼저 수행한다. 이후 같은 소스로 Mac·Windows 빌드·입력·정상 종료와 의존성 버전을 확인한다. 물리를 중복 구현하지 않는다.",
+      "evidence": [
+        "docs/planning/LEARNING_LOG.md#2026-11-19-opengl-runtime — Windows 창·정상 종료 로그, 격자/좌표축 사용자 실행 보고"
+      ],
+      "actual_minutes": 0,
+      "progress_note": "Windows CMake·GLFW·GLAD·셰이더·격자/좌표축까지 진행. 다음은 코드 이해·작은 변경 검증·원근 표시 확인. 최소 ImGui·Mac 인수는 남아 있다."
     },
     {
       "id": "W07D02",
@@ -355,7 +614,7 @@
       "title": "관절 명령·응답·실제 상태",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "C++에서 관절·그리퍼·STOP·RESET을 전송하고 요청·접수·완료와 실제 관절 상태를 따로 표시한다.",
+      "acceptance": "C++가 독립 서버 TCP API로 관절·그리퍼·STOP·RESET을 요청하고 접수·Isaac 적용·완료와 실제 상태를 구분한다. 서버 연결과 서버↔Isaac 연결을 따로 표시한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -388,7 +647,7 @@
       "title": "두 OS 연결·제어·단절 검증",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "Mac·Windows 각각 실제 Isaac에 연결해 제어·상태·단절·정상 종료를 재현한다. 다른 실행 PC의 성공을 RTX 2060 성공으로 바꾸지 않는다.",
+      "acceptance": "Mac·Windows C++ 각각 독립 서버를 통해 실제 Isaac 제어·상태·단절·정상 종료를 재현한다. 다른 실행 PC 성공을 RTX 2060 성공으로 바꾸지 않는다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -407,10 +666,10 @@
       "id": "W08D02",
       "week": 8,
       "day": 2,
-      "title": "TCP 수신 실제 상태의 JointState·clock",
+      "title": "공식 Bridge 양방향 관절·clock",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "TCP로 받은 실제 Isaac의 같은 물리 표본을 JointState로 발행·구독하고 이름·단위·배열·clock/use_sim_time을 검증한다. 없는 effort를 만들지 않는다.",
+      "acceptance": "외부 ROS 2 클라이언트가 Isaac 공식 Bridge의 실제 JointState·clock을 받고 관절 명령을 전달한다. 이름·단위·시각·QoS를 확인하고 명령 ID/session 결과 메시지의 연결 방법을 검증한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -418,10 +677,10 @@
       "id": "W08D03",
       "week": 8,
       "day": 3,
-      "title": "RESET 서비스·완료·실패 응답",
+      "title": "Simulation Control·PAUSE 중 재개·RESET",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "Linux RESET 서비스를 TCP 공통 경로에 연결해 실제 초기화 완료·새 session 후 성공을 응답한다. timeout·거절·단절·시각 되돌림·노드 재시작을 확인한다.",
+      "acceptance": "공식 Simulation Control을 우선 시험해 PAUSE 중 RESUME/RESET·heartbeat를 확인한다. 서버가 초기 실제 상태·새 session을 확인한 뒤 RESET 완료를 알리며 서비스 접수와 완료를 구분한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -429,10 +688,10 @@
       "id": "W08D04",
       "week": 8,
       "day": 4,
-      "title": "SQLite 스키마·단일 writer",
+      "title": "서버 SQLite 스키마·단일 writer",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "run·model·config·sample·event·frame 관계를 정의하고 SQLite 단일 writer·batch·제한된 큐로 기록한다. 물리/렌더 루프의 디스크 대기를 막는다.",
+      "acceptance": "독립 서버에서 run·model·config·sample·event·frame 관계와 SQLite 단일 writer·제한된 큐를 구현한다. ROS 수신·물리/렌더 루프가 디스크를 기다리지 않도록 한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -454,7 +713,7 @@
       "title": "RGB 파일·메타데이터·누락 기록",
       "planned_hours": 4,
       "status": "planned",
-      "acceptance": "실제 RGB 10장 이상과 대응 상태·run/session·촬영 시각·설정을 SQLite+상대 경로 파일로 추적하고 기록 묶음 복사 후 조회한다. 누락·쓰기 실패를 구분한다.",
+      "acceptance": "Isaac 센서→ROS 2→서버로 실제 RGB 10장 이상을 수신·저장한다. 대응 상태·run/session·촬영 시각·설정을 SQLite+상대 경로로 추적하고 묶음 복사 후 조회한다. 누락·불일치·쓰기 실패를 구분한다.",
       "evidence": [],
       "actual_minutes": 0
     },
@@ -560,7 +819,7 @@
   ],
   "last_review": {
     "date": "2026-11-18",
-    "scope": "승인된 RTX 2060 6GB 단계별 검증·Isaac Sim/OpenUSD/Kit 필수 200시간 문서·공개 이미지 반영. 설치·앱 구현 미수행",
+    "scope": "첫날 기본 실습 진척을 반영한 계획 r2. 남은 72~100시간, 첫 통합 시연 16~24시간의 임시 예산과 다음 3작업일, 현재 계획을 출력하는 보드 생성기 반영. 앱 구현·설치 없음",
     "evidence": [
       "docs/planning/LEARNING_LOG.md",
       "docs/planning/ROADMAP.md"
@@ -569,7 +828,7 @@
       "R01: 명령 적용 경계·새 표본 설계 유지. W04·W06D03·W09 구현·검증 대기",
       "R02: session·seq를 W06에서 시험·저장 전에 검증하도록 배치. 구현 대기",
       "R03: 빈 문자열 evidence로 완료 처리 가능한 관리 도구 결함 미해결",
-      "R04: 주차·시간 범위 미검증으로 보드 누락·음수 집계 가능한 관리 도구 결함 미해결"
+      "R04: 현재 보드는 주차 필터 없이 전체 ID를 표시. 기존 형식의 주차·시간 범위 검증 결함은 별도 미해결"
     ]
   }
 }

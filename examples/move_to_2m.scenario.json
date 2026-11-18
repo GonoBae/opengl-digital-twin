@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scenario_id": "move_to_2m",
+  "device_id": "shuttle_01",
+  "steps": [
+    {
+      "type": "command",
+      "command": "RESET",
+      "wait_for_completion": true,
+      "timeout_s": 3
+    },
+    {
+      "type": "command",
+      "command": "MOVE_TO",
+      "target_position_m": 2,
+      "speed_mps": 0.5,
+      "wait_for_completion": false,
+      "ack_timeout_s": 1
+    },
+    {
+      "type": "wait_until",
+      "position_m": 2,
+      "tolerance_m": 0.05,
+      "state": "IDLE",
+      "consecutive_samples": 3,
+      "timeout_s": 6,
+      "timeout_origin": "move_command_accepted"
+    }
+  ]
+}

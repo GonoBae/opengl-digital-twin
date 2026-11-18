@@ -1,0 +1,22 @@
+build/
+out/
+.vs/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.env
+data/runs/
+*.db
+*.db-wal
+*.db-shm
+dist/
+
+# Local environment files
+.env.*
+!.env.example
+
+# Windows generated files
+Thumbs.db
+Desktop.ini

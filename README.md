@@ -1,5 +1,7 @@
 # OpenGL Digital Twin Lab
 
+[한국어](README.md) | [English](README.en.md)
+
 OpenUSD로 구성한 로봇 작업 환경을 Isaac Sim에서 실행하고,
 독립 관리 서버를 통해 Omniverse Kit 확장과 외부 C++ 도구로 제어·진단하는 프로젝트입니다.
 실제 시뮬레이션 상태를 기준으로 자동 시험, 관절·RGB 데이터 기록, 읽기 전용 재생과 ROS 2 연동을 연결합니다.
